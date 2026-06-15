@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Stroy_CompanyModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Categories">
+    <Key>
+      <PropertyRef Name="Id_categorie" />
+    </Key>
+    <Property Name="Id_categorie" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Categories" FromRole="Categories" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Citys">
+    <Key>
+      <PropertyRef Name="Id_city" />
+    </Key>
+    <Property Name="Id_city" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Streets" Relationship="Self.FK_Streets_Citys" FromRole="Citys" ToRole="Streets" />
+  </EntityType>
+  <EntityType Name="Clients">
+    <Key>
+      <PropertyRef Name="Id_client" />
+    </Key>
+    <Property Name="Id_client" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FIO" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Id_role" Type="Int32" />
+    <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Roles" Relationship="Self.FK_Clients_Roles" FromRole="Clients" ToRole="Roles" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Orders_Clients" FromRole="Clients" ToRole="Orders" />
+  </EntityType>
+  <EntityType Name="Edin_Izm">
+    <Key>
+      <PropertyRef Name="Id_edinici" />
+    </Key>
+    <Property Name="Id_edinici" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Edin_Izm" FromRole="Edin_Izm" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Manufacturers">
+    <Key>
+      <PropertyRef Name="Id_manufacturer" />
+    </Key>
+    <Property Name="Id_manufacturer" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Manufacturers" FromRole="Manufacturers" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Order_sostav">
+    <Key>
+      <PropertyRef Name="Id_sostav" />
+    </Key>
+    <Property Name="Id_sostav" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Id_order" Type="Int32" />
+    <Property Name="Id_product" Type="Int32" />
+    <Property Name="Quantity" Type="Int32" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Order_sostav_Orders" FromRole="Order_sostav" ToRole="Orders" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Order_sostav_Products" FromRole="Order_sostav" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Orders">
+    <Key>
+      <PropertyRef Name="Id_order" />
+    </Key>
+    <Property Name="Id_order" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Start_date" Type="DateTime" Precision="0" />
+    <Property Name="Delivery" Type="DateTime" Precision="0" />
+    <Property Name="Id_Punkt" Type="Int32" />
+    <Property Name="Id_client" Type="Int32" />
+    <Property Name="Kod" Type="Int32" />
+    <Property Name="Status" Type="Int32" />
+    <NavigationProperty Name="Clients" Relationship="Self.FK_Orders_Clients" FromRole="Orders" ToRole="Clients" />
+    <NavigationProperty Name="Order_sostav" Relationship="Self.FK_Order_sostav_Orders" FromRole="Orders" ToRole="Order_sostav" />
+    <NavigationProperty Name="Punkti_vidachi" Relationship="Self.FK_Orders_Punkti_vidachi" FromRole="Orders" ToRole="Punkti_vidachi" />
+    <NavigationProperty Name="Status_Order" Relationship="Self.FK_Orders_Status_Order" FromRole="Orders" ToRole="Status_Order" />
+  </EntityType>
+  <EntityType Name="Products">
+    <Key>
+      <PropertyRef Name="Id_product" />
+    </Key>
+    <Property Name="Id_product" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Articule" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Id_edinici" Type="Int32" />
+    <Property Name="Price" Type="Int32" />
+    <Property Name="Id_manufacturer" Type="Int32" />
+    <Property Name="Id_supplier" Type="Int32" />
+    <Property Name="Id_categorie" Type="Int32" />
+    <Property Name="Skidka" Type="Int32" />
+    <Property Name="Quantity" Type="Int32" />
+    <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="Photo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Categories" Relationship="Self.FK_Products_Categories" FromRole="Products" ToRole="Categories" />
+    <NavigationProperty Name="Edin_Izm" Relationship="Self.FK_Products_Edin_Izm" FromRole="Products" ToRole="Edin_Izm" />
+    <NavigationProperty Name="Manufacturers" Relationship="Self.FK_Products_Manufacturers" FromRole="Products" ToRole="Manufacturers" />
+    <NavigationProperty Name="Order_sostav" Relationship="Self.FK_Order_sostav_Products" FromRole="Products" ToRole="Order_sostav" />
+    <NavigationProperty Name="Suppliers" Relationship="Self.FK_Products_Suppliers" FromRole="Products" ToRole="Suppliers" />
+  </EntityType>
+  <EntityType Name="Punkti_vidachi">
+    <Key>
+      <PropertyRef Name="Id_Punkta" />
+    </Key>
+    <Property Name="Id_Punkta" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Punkt_index" Type="Int32" />
+    <Property Name="Id_street" Type="Int32" />
+    <Property Name="Number_house" Type="Int32" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Orders_Punkti_vidachi" FromRole="Punkti_vidachi" ToRole="Orders" />
+    <NavigationProperty Name="Streets" Relationship="Self.FK_Punkti_vidachi_Streets" FromRole="Punkti_vidachi" ToRole="Streets" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="Id_role" />
+    </Key>
+    <Property Name="Id_role" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Clients" Relationship="Self.FK_Clients_Roles" FromRole="Roles" ToRole="Clients" />
+  </EntityType>
+  <EntityType Name="Status_Order">
+    <Key>
+      <PropertyRef Name="Id_status" />
+    </Key>
+    <Property Name="Id_status" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Orders_Status_Order" FromRole="Status_Order" ToRole="Orders" />
+  </EntityType>
+  <EntityType Name="Streets">
+    <Key>
+      <PropertyRef Name="Id_street" />
+    </Key>
+    <Property Name="Id_street" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Id_city" Type="Int32" />
+    <NavigationProperty Name="Citys" Relationship="Self.FK_Streets_Citys" FromRole="Streets" ToRole="Citys" />
+    <NavigationProperty Name="Punkti_vidachi" Relationship="Self.FK_Punkti_vidachi_Streets" FromRole="Streets" ToRole="Punkti_vidachi" />
+  </EntityType>
+  <EntityType Name="Suppliers">
+    <Key>
+      <PropertyRef Name="Id_supplier" />
+    </Key>
+    <Property Name="Id_supplier" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Suppliers" FromRole="Suppliers" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <Association Name="FK_Products_Categories">
+    <End Role="Categories" Type="Self.Categories" Multiplicity="0..1" />
+    <End Role="Products" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Categories">
+        <PropertyRef Name="Id_categorie" />
+      </Principal>
+      <Dependent Role="Products">
+        <PropertyRef Name="Id_categorie" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Streets_Citys">
+    <End Role="Citys" Type="Self.Citys" Multiplicity="0..1" />
+    <End Role="Streets" Type="Self.Streets" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Citys">
+        <PropertyRef Name="Id_city" />
+      </Principal>
+      <Dependent Role="Streets">
+        <PropertyRef Name="Id_city" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Clients_Roles">
+    <End Role="Roles" Type="Self.Roles" Multiplicity="0..1" />
+    <End Role="Clients" Type="Self.Clients" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="Id_role" />
+      </Principal>
+      <Dependent Role="Clients">
+        <PropertyRef Name="Id_role" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_Clients">
+    <End Role="Clients" Type="Self.Clients" Multiplicity="0..1" />
+    <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Clients">
+        <PropertyRef Name="Id_client" />
+      </Principal>
+      <Dependent Role="Orders">
+        <PropertyRef Name="Id_client" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Edin_Izm">
+    <End Role="Edin_Izm" Type="Self.Edin_Izm" Multiplicity="0..1" />
+    <End Role="Products" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Edin_Izm">
+        <PropertyRef Name="Id_edinici" />
+      </Principal>
+      <Dependent Role="Products">
+        <PropertyRef Name="Id_edinici" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Manufacturers">
+    <End Role="Manufacturers" Type="Self.Manufacturers" Multiplicity="0..1" />
+    <End Role="Products" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Manufacturers">
+        <PropertyRef Name="Id_manufacturer" />
+      </Principal>
+      <Dependent Role="Products">
+        <PropertyRef Name="Id_manufacturer" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Order_sostav_Orders">
+    <End Role="Orders" Type="Self.Orders" Multiplicity="0..1" />
+    <End Role="Order_sostav" Type="Self.Order_sostav" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Orders">
+        <PropertyRef Name="Id_order" />
+      </Principal>
+      <Dependent Role="Order_sostav">
+        <PropertyRef Name="Id_order" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Order_sostav_Products">
+    <End Role="Products" Type="Self.Products" Multiplicity="0..1" />
+    <End Role="Order_sostav" Type="Self.Order_sostav" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Products">
+        <PropertyRef Name="Id_product" />
+      </Principal>
+      <Dependent Role="Order_sostav">
+        <PropertyRef Name="Id_product" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_Punkti_vidachi">
+    <End Role="Punkti_vidachi" Type="Self.Punkti_vidachi" Multiplicity="0..1" />
+    <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Punkti_vidachi">
+        <PropertyRef Name="Id_Punkta" />
+      </Principal>
+      <Dependent Role="Orders">
+        <PropertyRef Name="Id_Punkt" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_Status_Order">
+    <End Role="Status_Order" Type="Self.Status_Order" Multiplicity="0..1" />
+    <End Role="Orders" Type="Self.Orders" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Status_Order">
+        <PropertyRef Name="Id_status" />
+      </Principal>
+      <Dependent Role="Orders">
+        <PropertyRef Name="Status" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Suppliers">
+    <End Role="Suppliers" Type="Self.Suppliers" Multiplicity="0..1" />
+    <End Role="Products" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Suppliers">
+        <PropertyRef Name="Id_supplier" />
+      </Principal>
+      <Dependent Role="Products">
+        <PropertyRef Name="Id_supplier" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Punkti_vidachi_Streets">
+    <End Role="Streets" Type="Self.Streets" Multiplicity="0..1" />
+    <End Role="Punkti_vidachi" Type="Self.Punkti_vidachi" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Streets">
+        <PropertyRef Name="Id_street" />
+      </Principal>
+      <Dependent Role="Punkti_vidachi">
+        <PropertyRef Name="Id_street" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Stroy_CompanyEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Categories" EntityType="Self.Categories" />
+    <EntitySet Name="Citys" EntityType="Self.Citys" />
+    <EntitySet Name="Clients" EntityType="Self.Clients" />
+    <EntitySet Name="Edin_Izm" EntityType="Self.Edin_Izm" />
+    <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" />
+    <EntitySet Name="Order_sostav" EntityType="Self.Order_sostav" />
+    <EntitySet Name="Orders" EntityType="Self.Orders" />
+    <EntitySet Name="Products" EntityType="Self.Products" />
+    <EntitySet Name="Punkti_vidachi" EntityType="Self.Punkti_vidachi" />
+    <EntitySet Name="Roles" EntityType="Self.Roles" />
+    <EntitySet Name="Status_Order" EntityType="Self.Status_Order" />
+    <EntitySet Name="Streets" EntityType="Self.Streets" />
+    <EntitySet Name="Suppliers" EntityType="Self.Suppliers" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <AssociationSet Name="FK_Products_Categories" Association="Self.FK_Products_Categories">
+      <End Role="Categories" EntitySet="Categories" />
+      <End Role="Products" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Streets_Citys" Association="Self.FK_Streets_Citys">
+      <End Role="Citys" EntitySet="Citys" />
+      <End Role="Streets" EntitySet="Streets" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Clients_Roles" Association="Self.FK_Clients_Roles">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Clients" EntitySet="Clients" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Orders_Clients" Association="Self.FK_Orders_Clients">
+      <End Role="Clients" EntitySet="Clients" />
+      <End Role="Orders" EntitySet="Orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Products_Edin_Izm" Association="Self.FK_Products_Edin_Izm">
+      <End Role="Edin_Izm" EntitySet="Edin_Izm" />
+      <End Role="Products" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Products_Manufacturers" Association="Self.FK_Products_Manufacturers">
+      <End Role="Manufacturers" EntitySet="Manufacturers" />
+      <End Role="Products" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Order_sostav_Orders" Association="Self.FK_Order_sostav_Orders">
+      <End Role="Orders" EntitySet="Orders" />
+      <End Role="Order_sostav" EntitySet="Order_sostav" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Order_sostav_Products" Association="Self.FK_Order_sostav_Products">
+      <End Role="Products" EntitySet="Products" />
+      <End Role="Order_sostav" EntitySet="Order_sostav" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Orders_Punkti_vidachi" Association="Self.FK_Orders_Punkti_vidachi">
+      <End Role="Punkti_vidachi" EntitySet="Punkti_vidachi" />
+      <End Role="Orders" EntitySet="Orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Orders_Status_Order" Association="Self.FK_Orders_Status_Order">
+      <End Role="Status_Order" EntitySet="Status_Order" />
+      <End Role="Orders" EntitySet="Orders" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Products_Suppliers" Association="Self.FK_Products_Suppliers">
+      <End Role="Suppliers" EntitySet="Suppliers" />
+      <End Role="Products" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Punkti_vidachi_Streets" Association="Self.FK_Punkti_vidachi_Streets">
+      <End Role="Streets" EntitySet="Streets" />
+      <End Role="Punkti_vidachi" EntitySet="Punkti_vidachi" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
