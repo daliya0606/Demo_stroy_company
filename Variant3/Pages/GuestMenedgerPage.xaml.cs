@@ -15,6 +15,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Variant3.Connection;
 using Variant3.DBModel;
+using Variant3.Windows;
 
 namespace Variant3.Pages
 {
@@ -147,6 +148,79 @@ namespace Variant3.Pages
         private void FilterBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ApplayFilters();
+        }
+
+        private void AddProductBtn_Click(object sender, RoutedEventArgs e)
+        {
+            AddProductWindow addProductWindow = new AddProductWindow();
+            addProductWindow.ProductSaved += (s, ev) => {
+                LoadProduct();      // Перезагружаем список
+                ApplayFilters();    // Применяем фильтры
+            };
+            addProductWindow.Show();
+        }
+
+        private void DeleteProductBtn_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (ProductLV.SelectedItem == null)
+                {
+                    MessageBox.Show("Пожалуйста, выберите товар для удаления", "Предупреждение",
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var selectedProduct = ProductLV.SelectedItem as Products;
+                if (selectedProduct == null) return;
+
+                var result = MessageBox.Show(
+                    $"Вы уверены, что хотите удалить товар \"{selectedProduct.Name}\"?",
+                    "Подтверждение удаления",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.No) return;
+
+                ConnectionClass.context.Products.Remove(selectedProduct);
+                ConnectionClass.context.SaveChanges();
+
+                LoadProduct();
+                ApplayFilters();
+
+                MessageBox.Show("Товар успешно удален!", "Успех",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка при удалении товара: {ex.Message}", "Ошибка",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void ProductLV_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (ProductLV.SelectedItem == null) return;
+            var SelectedProduct = ProductLV.SelectedItem as Products;
+            if (SelectedProduct == null) return;
+            if (_currentRole == null || (_currentRole.Id_role != 1 && _currentRole.Id_role != 2))
+            {
+                MessageBox.Show("У вас нет прав для редактирования товаров", "Доступ запрещен",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            AddProductWindow editWindow = new AddProductWindow(SelectedProduct);
+            editWindow.ProductSaved += (s, ev) => {
+                LoadProduct();      // Перезагружаем список
+                ApplayFilters();    // Применяем фильтры
+            };
+            editWindow.ShowDialog();
+
+        }
+
+        private void OrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrdersPage(_currentUser));
         }
     }
 }

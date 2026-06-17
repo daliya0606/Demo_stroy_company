@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Алгоритм разработки приложения — ГОСТ 19.701-90</title>
+  <style>
+    @page { size: A4 portrait; margin: 15mm; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.35;
+      color: #000;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 12mm;
+    }
+    h1, h2 { text-align: center; font-size: 14pt; margin: 8px 0; }
+    .meta { text-align: center; margin-bottom: 16px; font-size: 11pt; }
+    .legend { border: 1px solid #000; padding: 10px; margin: 14px 0; page-break-inside: avoid; }
+    .legend table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+    .legend td { padding: 4px 8px; vertical-align: middle; }
+    svg { display: block; margin: 0 auto; }
+    .note { font-size: 10pt; margin-top: 12px; }
+    .steps { page-break-before: always; }
+    .steps ol { padding-left: 22px; }
+    .steps li { margin-bottom: 6px; }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <p class="no-print" style="background:#fff3cd;padding:10px;border:1px solid #ccc;">
+    Чтобы получить PDF: <b>Ctrl+P</b> → «Сохранить как PDF» / «Microsoft Print to PDF». Включите поля A4, книжная ориентация.
+  </p>
+
+  <h1>АЛГОРИТМ РАЗРАБОТКИ ПРИЛОЖЕНИЯ</h1>
+  <p class="meta">
+    Информационная система «СтройМатериалы»<br>
+    Блок-схема алгоритма по ГОСТ 19.701-90
+  </p>
+
+  <div class="legend">
+    <h2>Условные обозначения (ГОСТ 19.701-90)</h2>
+    <table>
+      <tr>
+        <td width="120"><svg width="100" height="36"><ellipse cx="50" cy="18" rx="46" ry="14" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></td>
+        <td>Терминатор — начало и конец алгоритма</td>
+      </tr>
+      <tr>
+        <td><svg width="100" height="36"><rect x="8" y="6" width="84" height="24" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></td>
+        <td>Процесс — выполнение действия (вычисление, обработка)</td>
+      </tr>
+      <tr>
+        <td><svg width="100" height="36"><polygon points="12,18 24,6 88,6 76,18 88,30 24,30" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></td>
+        <td>Ввод / вывод данных</td>
+      </tr>
+      <tr>
+        <td><svg width="100" height="40"><polygon points="50,4 92,20 50,36 8,20" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></td>
+        <td>Решение — проверка условия (да / нет)</td>
+      </tr>
+      <tr>
+        <td><svg width="100" height="36"><path d="M8,6 H88 V22 Q88,30 80,30 H16 Q8,30 8,22 Z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></td>
+        <td>Документ — формирование / сохранение документации</td>
+      </tr>
+      <tr>
+        <td><svg width="100" height="36"><line x1="50" y1="0" x2="50" y2="12" stroke="#000" stroke-width="1.5"/><polygon points="50,12 44,4 56,4" fill="#000"/><line x1="50" y1="12" x2="50" y2="36" stroke="#000" stroke-width="1.5"/></svg></td>
+        <td>Линия потока — направление выполнения</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Блок-схема -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="680" height="3200" viewBox="0 0 680 3200" font-family="Times New Roman, serif" font-size="11">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#000"/>
+      </marker>
+    </defs>
+
+    <!-- helper: center x=340 -->
+    <g id="flow">
+
+      <!-- 1 START -->
+      <ellipse cx="340" cy="28" rx="70" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="32" text-anchor="middle">НАЧАЛО</text>
+      <line x1="340" y1="46" x2="340" y2="62" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 2 -->
+      <rect x="170" y="62" width="340" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="83" text-anchor="middle">Изучение требований и предметной области</text>
+      <line x1="340" y1="96" x2="340" y2="112" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 3 -->
+      <rect x="150" y="112" width="380" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="133" text-anchor="middle">Проектирование ER-модели, нормализация до 3НФ</text>
+      <line x1="340" y1="146" x2="340" y2="162" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 4 -->
+      <rect x="165" y="162" width="350" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="183" text-anchor="middle">Создание БД в СУБД, ПК и ВК, ссылочная целостность</text>
+      <line x1="340" y1="196" x2="340" y2="212" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 5 document -->
+      <path d="M185,212 H495 V238 Q495,248 485,248 H195 Q185,248 185,238 Z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="233" text-anchor="middle">Формирование ER-диаграммы (PDF)</text>
+      <line x1="340" y1="248" x2="340" y2="264" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 6 -->
+      <rect x="155" y="264" width="370" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="285" text-anchor="middle">Подготовка и импорт данных из файлов (import)</text>
+      <line x1="340" y1="298" x2="340" y2="314" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 7 document -->
+      <path d="M200,314 H480 V340 Q480,350 470,350 H210 Q200,350 200,340 Z" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="335" text-anchor="middle">Сохранение скрипта БД</text>
+      <line x1="340" y1="350" x2="340" y2="366" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 8 -->
+      <rect x="145" y="366" width="390" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="387" text-anchor="middle">Проектирование WPF-приложения, настройка EF</text>
+      <line x1="340" y1="400" x2="340" y2="416" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 9 -->
+      <rect x="160" y="416" width="360" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="437" text-anchor="middle">Создание главного окна и навигации (Frame)</text>
+      <line x1="340" y1="450" x2="340" y2="466" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 10 IO -->
+      <polygon points="340,466 250,480 250,514 340,528 430,514 430,480" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="498" text-anchor="middle">Разработка окна входа</text>
+      <text x="340" y="512" text-anchor="middle" font-size="9">(логин, пароль, вход гостем)</text>
+      <line x1="340" y1="528" x2="340" y2="544" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- 11 decision auth -->
+      <polygon points="340,544 430,572 340,600 250,572" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="568" text-anchor="middle">Авторизация</text>
+      <text x="340" y="582" text-anchor="middle">успешна?</text>
+
+      <!-- no auth loop back - simplified to guest path -->
+      <line x1="250" y1="572" x2="120" y2="572" stroke="#000" stroke-width="1.5"/>
+      <line x1="120" y1="572" x2="120" y2="640" stroke="#000" stroke-width="1.5"/>
+      <text x="175" y="565" text-anchor="middle" font-size="10">Нет</text>
+      <rect x="30" y="640" width="180" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="120" y="661" text-anchor="middle">Вход в роли гостя</text>
+      <line x1="120" y1="674" x2="120" y2="720" stroke="#000" stroke-width="1.5"/>
+      <line x1="120" y1="720" x2="340" y2="720" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <line x1="340" y1="600" x2="340" y2="616" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="360" y="612" font-size="10">Да</text>
+
+      <!-- 12 -->
+      <rect x="175" y="616" width="330" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="637" text-anchor="middle">Определение роли пользователя</text>
+      <line x1="340" y1="650" x2="340" y2="666" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- merge point at y=720 -->
+      <rect x="155" y="700" width="370" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="718" text-anchor="middle">Разработка страницы просмотра товаров</text>
+      <text x="340" y="732" text-anchor="middle" font-size="9">(ListView, привязка данных, подсветка строк)</text>
+      <line x1="340" y1="740" x2="340" y2="756" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- role decision -->
+      <polygon points="340,756 455,784 340,812 225,784" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="780" text-anchor="middle">Роль</text>
+      <text x="340" y="794" text-anchor="middle">пользователя</text>
+
+      <!-- Client branch left -->
+      <line x1="225" y1="784" x2="100" y2="784" stroke="#000" stroke-width="1.5"/>
+      <line x1="100" y1="784" x2="100" y2="850" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="145" y="777" font-size="10">Клиент / Гость</text>
+      <rect x="10" y="850" width="180" height="48" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="100" y="870" text-anchor="middle">Просмотр товаров</text>
+      <text x="100" y="884" text-anchor="middle" font-size="9">без поиска, сортировки,</text>
+      <text x="100" y="896" text-anchor="middle" font-size="9">фильтрации</text>
+
+      <!-- Manager branch -->
+      <line x1="340" y1="812" x2="340" y2="850" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="355" y="835" font-size="10">Менеджер</text>
+      <rect x="250" y="850" width="180" height="48" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="870" text-anchor="middle">Поиск, сортировка,</text>
+      <text x="340" y="884" text-anchor="middle">фильтрация товаров</text>
+      <text x="340" y="896" text-anchor="middle" font-size="9">+ просмотр заказов</text>
+
+      <!-- Admin branch right -->
+      <line x1="455" y1="784" x2="580" y2="784" stroke="#000" stroke-width="1.5"/>
+      <line x1="580" y1="784" x2="580" y2="850" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="520" y="777" font-size="10">Администратор</text>
+      <rect x="490" y="850" width="180" height="48" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="580" y="870" text-anchor="middle">CRUD товаров</text>
+      <text x="580" y="884" text-anchor="middle">и заказов + поиск,</text>
+      <text x="580" y="896" text-anchor="middle" font-size="9">сортировка, фильтрация</text>
+
+      <!-- merge -->
+      <line x1="100" y1="898" x2="100" y2="940" stroke="#000" stroke-width="1.5"/>
+      <line x1="340" y1="898" x2="340" y2="940" stroke="#000" stroke-width="1.5"/>
+      <line x1="580" y1="898" x2="580" y2="940" stroke="#000" stroke-width="1.5"/>
+      <line x1="100" y1="940" x2="580" y2="940" stroke="#000" stroke-width="1.5"/>
+      <line x1="340" y1="940" x2="340" y2="956" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- highlight -->
+      <rect x="145" y="956" width="390" height="40" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="974" text-anchor="middle">Реализация подсветки товаров</text>
+      <text x="340" y="988" text-anchor="middle" font-size="9">(скидка &gt; 12%, цена со скидкой, нет на складе)</text>
+      <line x1="340" y1="996" x2="340" y2="1012" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- test -->
+      <rect x="195" y="1012" width="290" height="34" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="1033" text-anchor="middle">Тестирование модулей системы</text>
+      <line x1="340" y1="1046" x2="340" y2="1062" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- decision errors -->
+      <polygon points="340,1062 440,1090 340,1118 240,1090" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="1086" text-anchor="middle">Ошибки</text>
+      <text x="340" y="1100" text-anchor="middle">обнаружены?</text>
+
+      <line x1="240" y1="1090" x2="60" y2="1090" stroke="#000" stroke-width="1.5"/>
+      <line x1="60" y1="1090" x2="60" y2="1033" stroke="#000" stroke-width="1.5"/>
+      <line x1="60" y1="1033" x2="195" y2="1033" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="115" y="1083" font-size="10">Да</text>
+
+      <line x1="340" y1="1118" x2="340" y2="1134" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="360" y="1128" font-size="10">Нет</text>
+
+      <!-- end -->
+      <ellipse cx="340" cy="1154" rx="70" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="340" y="1158" text-anchor="middle">КОНЕЦ</text>
+    </g>
+  </svg>
+
+  <div class="steps">
+    <h2>Текстовое описание алгоритма</h2>
+    <ol>
+      <li><b>Начало</b> разработки информационной системы.</li>
+      <li>Изучить требования заказчика и описание предметной области (продажа строительных материалов, учёт остатков на складе).</li>
+      <li>Спроектировать ER-модель данных и привести структуру БД к <b>третьей нормальной форме (3НФ)</b> с обеспечением ссылочной целостности.</li>
+      <li>Создать базу данных в выбранной СУБД, определить первичные и внешние ключи, согласованную схему именования.</li>
+      <li>Сформировать ER-диаграмму и сохранить её в формате <b>PDF</b>.</li>
+      <li>Подготовить файлы с пометкой <i>import</i> и загрузить данные в БД.</li>
+      <li>Сохранить скрипт создания и заполнения БД.</li>
+      <li>Спроектировать клиентское WPF-приложение, настроить подключение к БД через Entity Framework.</li>
+      <li>Реализовать главное окно с навигацией между страницами (модуль <i>Frame</i>).</li>
+      <li>Разработать окно входа: ввод логина и пароля из БД, переход в систему в роли гостя.</li>
+      <li>Проверить авторизацию: при успешном входе — определить роль; при отказе — предоставить вход гостем или повторный ввод.</li>
+      <li>Разработать страницу просмотра товаров с отображением полей, изображений, подсветкой строк по скидке и наличию на складе.</li>
+      <li>В зависимости от роли:
+        <ul>
+          <li><b>Гость / клиент</b> — просмотр товаров без поиска, сортировки и фильтрации;</li>
+          <li><b>Менеджер</b> — поиск, сортировка, фильтрация товаров, просмотр заказов;</li>
+          <li><b>Администратор</b> — полный CRUD товаров и заказов, поиск, сортировка, фильтрация.</li>
+        </ul>
+      </li>
+      <li>Провести тестирование всех модулей; при обнаружении ошибок — исправить и повторить тестирование.</li>
+      <li><b>Конец</b> разработки.</li>
+    </ol>
+
+    <p class="note">
+      Документ оформлен в соответствии с ГОСТ 19.701-90 «Схемы алгоритмов, программ, данных и систем.
+      Обозначения условные и правила выполнения». Для сдачи сохраните данную страницу в формате PDF.
+    </p>
+  </div>
+
+</body>
+</html>

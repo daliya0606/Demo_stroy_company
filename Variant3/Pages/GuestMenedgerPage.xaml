@@ -47,7 +47,7 @@
                 </ComboBox.ItemTemplate>
             </ComboBox>
         </StackPanel>
-        <ListView Name="ProductLV" Grid.Row="2" FontFamily="Calibri" Margin="0,10,0,0" ItemsSource="{Binding _allProducts}">
+        <ListView Name="ProductLV" Grid.Row="2" FontFamily="Calibri" Margin="0,10,0,0" ItemsSource="{Binding _allProducts}" MouseDoubleClick="ProductLV_MouseDoubleClick" >
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
@@ -141,9 +141,9 @@
                 <ColumnDefinition/>
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Name="AddProductBtn" Content="Добавить"  FontSize="18" Height="30" Width="100"/>
-            <Button Grid.Column="1" Name="DeleteProductBtn" Content="Удалить"  FontSize="18" Height="30" Width="100"/>
-            <Button Grid.Column="2" Name="OrderBtn" Content="Заказы"  FontSize="18" Height="30" Width="100"/>
+            <Button Grid.Column="0" Name="AddProductBtn" Content="Добавить"  FontSize="18" Height="30" Width="100" Click="AddProductBtn_Click"/>
+            <Button Grid.Column="1" Name="DeleteProductBtn" Content="Удалить"  FontSize="18" Height="30" Width="100" Click="DeleteProductBtn_Click"/>
+            <Button Grid.Column="2" Name="OrderBtn" Content="Заказы"  FontSize="18" Height="30" Width="100" Click="OrderBtn_Click"/>
         </Grid>
     </Grid>
 </Page>

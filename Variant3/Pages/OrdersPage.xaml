@@ -1,0 +1,63 @@
+﻿<Page x:Class="Variant3.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Variant3.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="OrdersPage" Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0"  Background="Goldenrod" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Image Grid.Column="0" Source="/Images/icon.png"  HorizontalAlignment="Left"/>
+            <TextBlock Grid.Column="1" Text="Заказы" VerticalAlignment="Center" FontSize="30" HorizontalAlignment="Center" FontWeight="Bold" Margin="20,0,0,0"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock Name="NameBlock" Text="" VerticalAlignment="Center" FontSize="15" FontWeight="Bold" TextWrapping="Wrap"/>
+                <Button Name="BackBtn" Content="Назад" Height="25" FontSize="20" Margin="10,0,10,0" HorizontalAlignment="Right" Click="BackBtn_Click"/>
+            </StackPanel>
+        </Grid>
+        <ListView Name="OrderLV" Grid.Row="1" FontFamily="Calibri" Margin="0,10,0,0"
+                  ItemsSource="{Binding orders}" MouseDoubleClick="OrderLV_MouseDoubleClick">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="200"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Orientation="Vertical">
+                            <TextBlock Text="{Binding ArticulesDisplay, StringFormat={}Артикул: {0}}"/>
+                            <TextBlock Text="{Binding Status_Order.Name, StringFormat={}Статус: {0}}"/>
+                            <TextBlock Text="{Binding AddressDisplay, StringFormat={}Адрес: {0}}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding Start_date, StringFormat={}Дата заказа: {0:dd.MM.yyyy}}"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                                   Text="{Binding Delivery, StringFormat={}Дата выдачи: {0:dd.MM.yyyy}}"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Background="Goldenrod">
+            <Button Name="AddOrderBtn" Content="Добавить заказ" FontSize="18" Height="30" Width="150"
+                    Margin="10,0,0,0" Click="AddOrderBtn_Click"/>
+            <Button Name="DeleteOrderBtn" Content="Удалить заказ" FontSize="18" Height="30" Width="150"
+                    Margin="10,0,0,0" Click="DeleteOrderBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

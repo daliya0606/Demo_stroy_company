@@ -21,6 +21,11 @@ F:\moe\Variant3\Variant3\obj\Debug\Variant3.csproj.CoreCompileInputs.cache
 F:\moe\Variant3\Variant3\obj\Debug\Variant3.csproj.Up2Date
 F:\moe\Variant3\Variant3\obj\Debug\Variant3.exe
 F:\moe\Variant3\Variant3\obj\Debug\Variant3.pdb
-F:\moe\Variant3\Variant3\obj\Debug\Variant3.exe.config
 F:\moe\Variant3\Variant3\obj\Debug\Pages\GuestMenedgerPage.g.cs
 F:\moe\Variant3\Variant3\obj\Debug\Pages\GuestMenedgerPage.baml
+F:\moe\Variant3\Variant3\obj\Debug\Windows\AddProductWindow.g.cs
+F:\moe\Variant3\Variant3\obj\Debug\Windows\AddProductWindow.baml
+F:\moe\Variant3\Variant3\obj\Debug\Pages\OrdersPage.g.cs
+F:\moe\Variant3\Variant3\obj\Debug\Windows\AddEditOrder.g.cs
+F:\moe\Variant3\Variant3\obj\Debug\Pages\OrdersPage.baml
+F:\moe\Variant3\Variant3\obj\Debug\Windows\AddEditOrder.baml

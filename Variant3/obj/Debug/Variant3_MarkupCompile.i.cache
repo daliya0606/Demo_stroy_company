@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 F:\moe\Variant3\Variant3\App.xaml
-31403495254
+6995723521
 21659461297
-27-1511645528
+32-81020882
 18-775755228
-MainWindow.xaml;Pages\AuthPage.xaml;Pages\GuestMenedgerPage.xaml;
+MainWindow.xaml;Pages\AuthPage.xaml;Pages\GuestMenedgerPage.xaml;Pages\OrdersPage.xaml;Windows\AddEditOrder.xaml;Windows\AddProductWindow.xaml;
 
-False
+True
 

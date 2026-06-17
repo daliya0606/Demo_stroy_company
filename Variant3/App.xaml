@@ -6,6 +6,7 @@
     <Application.Resources>
         <Style TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Calibri"/>
+            <Setter Property="FontSize" Value="18"/>
         </Style>
         <Style TargetType="TextBox">
             <Setter Property="FontFamily" Value="Calibri"/>
